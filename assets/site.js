@@ -202,4 +202,48 @@
         if (box) { box.textContent = ""; box.appendChild(el("li", "ev-empty", "The schedule could not be loaded. Refresh the page, or call us at (403) 307-7573.")); }
       });
   }
+  // ----- Shop -----
+  function toProducts(text) {
+    var rows = parseCsv(text).filter(function (r) { return r.join("").trim() !== ""; });
+    if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); }
+    return rows.slice(1).map(function (r) {
+      var link = col(r, "order link"), photo = col(r, "photo");
+      if (photo && !/^https:\/\//.test(photo)) photo = /^[\w.-]+\.(jpg|jpeg|png|webp)$/i.test(photo) ? "assets/" + photo : "";
+      return { name: col(r, "item"), price: col(r, "price"), text: col(r, "description"), photo: photo,
+               status: col(r, "status").toLowerCase(), link: /^https:\/\//.test(link) ? link : "" };
+    }).filter(function (p) { return p.name && p.status !== "hidden"; });
+  }
+
+  function renderShop(products) {
+    var box = document.getElementById("shop-list");
+    if (!box || !products.length) return;
+    box.textContent = "";
+    products.forEach(function (p) {
+      var li = el("li", "prod");
+      if (p.photo) {
+        var img = document.createElement("img");
+        img.src = p.photo; img.alt = p.name; img.width = 640; img.height = 640; img.loading = "lazy";
+        li.appendChild(img);
+      }
+      var info = el("div", "info");
+      info.appendChild(el("h2", "", p.name));
+      if (p.price) info.appendChild(el("b", "price", p.price));
+      if (p.text) info.appendChild(el("p", "", p.text));
+      if (p.status === "sold out") info.appendChild(el("span", "state", "Sold out"));
+      else if (p.link) {
+        var a = el("a", "btn"); a.href = p.link; a.rel = "noopener";
+        a.appendChild(el("span", "", "Order now")); info.appendChild(a);
+      }
+      li.appendChild(info); box.appendChild(li);
+    });
+  }
+
+  if (document.getElementById("shop-list")) {
+    var shopSheet = window.ASCEND_SHOP_URL;
+    (shopSheet ? load(shopSheet).catch(function () { return load("data/shop.csv"); }) : load("data/shop.csv"))
+      .then(function (text) { renderShop(toProducts(text)); })
+      .catch(function () { /* the page keeps the built-in list */ });
+  }
 })();
