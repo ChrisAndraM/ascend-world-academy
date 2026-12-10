@@ -141,7 +141,7 @@
       act.appendChild(link);
     } else if (ev.status === "open") act.appendChild(el("span", "state", "Registration open"));
     else if (ev.status === "closed") act.appendChild(el("span", "state", "Registration closed"));
-    else act.appendChild(el("span", "state", "Registration opens soon"));
+    else act.appendChild(el("span", "state", "Registration not yet open"));
     li.appendChild(act);
     return li;
   }
@@ -175,7 +175,7 @@
       if (ev.ages) bar.appendChild(el("span", "", ev.ages));
       bar.appendChild(el("span", "", dateText(ev)));
     } else {
-      bar.appendChild(el("span", "", "Dates for the next season will be announced here."));
+      bar.appendChild(el("span", "", "We will announce dates for the next season here."));
     }
     var a = el("a", "", "See the schedule");
     a.href = "schedule.html";
@@ -199,7 +199,7 @@
       })
       .catch(function () {
         var box = document.getElementById("ev-upcoming");
-        if (box) { box.textContent = ""; box.appendChild(el("li", "ev-empty", "The schedule could not be loaded. Refresh the page, or contact us at (403) 307-7573.")); }
+        if (box) { box.textContent = ""; box.appendChild(el("li", "ev-empty", "The schedule could not be loaded. Refresh the page, or call us at (403) 307-7573.")); }
       });
   }
 })();
