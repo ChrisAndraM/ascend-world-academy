@@ -129,7 +129,13 @@
       facts.forEach(function (f) { ul.appendChild(el("li", "", f)); });
       body.appendChild(ul);
     }
-    if (ev.notes) body.appendChild(el("p", "notes", ev.notes));
+    if (ev.notes) {
+      var notes = el("p", "notes");
+      ev.notes.replace(/\.\s+/g, ".\n").split("\n").forEach(function (line) {
+        if (line.trim()) notes.appendChild(el("span", "", line.trim()));
+      });
+      body.appendChild(notes);
+    }
     li.appendChild(body);
 
     var act = el("div", "act");
