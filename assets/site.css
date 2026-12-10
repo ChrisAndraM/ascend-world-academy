@@ -112,3 +112,13 @@ ul,ol{list-style:none;margin:0;padding:0}
 .ta .prod .price{font-size:20px;color:var(--gd)}
 .ta .prod p{color:var(--mut);font-size:16px;margin-bottom:8px}
 .ta .prod .state{color:var(--mut);font-weight:700}
+
+/* ----- About ----- */
+.ta .prose{max-width:66ch;display:grid;gap:14px;color:#EDEAE0}
+.ta .prose .link,.ta .founder .link{text-decoration:underline;color:var(--gd)}
+.ta .todo{border:2px dashed var(--gd);padding:12px 16px;color:var(--gd);font-size:16px;margin:0}
+.ta .founder .todo{margin-top:6px}
+.ta .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.ta .team li{background:var(--bk2);border-top:6px solid var(--gd);padding:18px;display:grid;gap:4px}
+.ta .team b{font:900 26px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.ta .team span{color:var(--mut)}
