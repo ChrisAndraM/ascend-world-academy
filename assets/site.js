@@ -210,7 +210,9 @@
     function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); }
     return rows.slice(1).map(function (r) {
       var link = col(r, "order link"), photo = col(r, "photo");
-      if (photo && !/^https:\/\//.test(photo)) photo = /^[\w.-]+\.(jpg|jpeg|png|webp)$/i.test(photo) ? "assets/" + photo : "";
+      var drive = photo.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+      if (drive) photo = "https://drive.google.com/thumbnail?id=" + drive[1] + "&sz=w1200";
+      else if (photo && !/^https:\/\//.test(photo)) photo = /^[\w.-]+\.(jpg|jpeg|png|webp)$/i.test(photo) ? "assets/" + photo : "";
       return { name: col(r, "item"), price: col(r, "price"), text: col(r, "description"), photo: photo,
                status: col(r, "status").toLowerCase(), link: /^https:\/\//.test(link) ? link : "" };
     }).filter(function (p) { return p.name && p.status !== "hidden"; });
