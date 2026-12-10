@@ -1,0 +1,205 @@
+(function () {
+  // ----- Phone menu -----
+  var nav = document.querySelector(".nav");
+  var btn = document.querySelector(".menu-btn");
+  if (nav && btn) {
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Close" : "Menu";
+    });
+  }
+
+  // ----- Events -----
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function parseCsv(text) {
+    var rows = [], row = [], cell = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') q = false;
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  // Accepts 2027-03-14, 3/14/2027 and "March 14, 2027". Returns 2027-03-14 or "".
+  function toIso(value) {
+    var v = (value || "").trim();
+    if (!v) return "";
+    var m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) return m[1] + "-" + pad(+m[2]) + "-" + pad(+m[3]);
+    m = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (m) return m[3] + "-" + pad(+m[1]) + "-" + pad(+m[2]);
+    var d = new Date(v);
+    if (isNaN(d)) return "";
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  function todayIso() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Edmonton", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+  }
+
+  function parts(iso) { var p = iso.split("-"); return { y: +p[0], m: +p[1], d: +p[2] }; }
+
+  function dateText(ev) {
+    if (!ev.start) return "Date to be announced";
+    var a = parts(ev.start);
+    if (!ev.end || ev.end === ev.start) return MONTHS[a.m - 1] + " " + a.d + ", " + a.y;
+    var b = parts(ev.end);
+    if (a.y === b.y && a.m === b.m) return MONTHS[a.m - 1] + " " + a.d + " to " + b.d + ", " + a.y;
+    if (a.y === b.y) return MONTHS[a.m - 1] + " " + a.d + " to " + MONTHS[b.m - 1] + " " + b.d + ", " + a.y;
+    return MONTHS[a.m - 1] + " " + a.d + ", " + a.y + " to " + MONTHS[b.m - 1] + " " + b.d + ", " + b.y;
+  }
+
+  function toEvents(text) {
+    var rows = parseCsv(text).filter(function (r) { return r.join("").trim() !== ""; });
+    if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); }
+    return rows.slice(1).map(function (r) {
+      var link = col(r, "register link");
+      return {
+        program: col(r, "program"), name: col(r, "event"),
+        start: toIso(col(r, "start date")), end: toIso(col(r, "end date")),
+        time: col(r, "time"), ages: col(r, "ages"), location: col(r, "location"),
+        cost: col(r, "cost"), status: col(r, "status").toLowerCase(),
+        link: /^https:\/\//.test(link) ? link : "", notes: col(r, "notes")
+      };
+    }).filter(function (e) { return e.name; });
+  }
+
+  function sortEvents(events) {
+    var today = todayIso(), out = { upcoming: [], open: [], announced: [], past: [] };
+    events.forEach(function (e) {
+      var last = e.end || e.start;
+      if (last && last < today) out.past.push(e);
+      else if (e.start) out.upcoming.push(e);
+      else if (e.status === "open") out.open.push(e);
+      else out.announced.push(e);
+    });
+    out.upcoming.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    out.past.sort(function (a, b) { return a.start < b.start ? 1 : -1; });
+    return out;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function card(ev, kind) {
+    var li = el("li", "ev" + (kind === "past" ? " past" : ""));
+    var when = el("div", "when");
+    if (ev.start) {
+      var a = parts(ev.start);
+      when.appendChild(el("b", "", MONTHS[a.m - 1] + " " + a.d));
+      when.appendChild(el("span", "", String(a.y)));
+    } else {
+      when.appendChild(el("b", "small", ev.status === "open" ? "Open now" : "To be announced"));
+    }
+    li.appendChild(when);
+
+    var body = el("div", "body");
+    if (ev.program) body.appendChild(el("span", "prog", "Ascend " + ev.program));
+    body.appendChild(el("h3", "", ev.name));
+    var facts = [];
+    if (ev.start && ev.end && ev.end !== ev.start) facts.push(dateText(ev));
+    [ev.time, ev.ages, ev.location, ev.cost].forEach(function (f) { if (f) facts.push(f); });
+    if (facts.length) {
+      var ul = el("ul", "facts");
+      facts.forEach(function (f) { ul.appendChild(el("li", "", f)); });
+      body.appendChild(ul);
+    }
+    if (ev.notes) body.appendChild(el("p", "notes", ev.notes));
+    li.appendChild(body);
+
+    var act = el("div", "act");
+    if (kind === "past") act.appendChild(el("span", "state", "Completed"));
+    else if (ev.status === "open" && ev.link) {
+      var link = el("a", "btn");
+      link.href = ev.link; link.rel = "noopener";
+      link.appendChild(el("span", "", "Register"));
+      act.appendChild(link);
+    } else if (ev.status === "open") act.appendChild(el("span", "state", "Registration open"));
+    else if (ev.status === "closed") act.appendChild(el("span", "state", "Registration closed"));
+    else act.appendChild(el("span", "state", "Registration opens soon"));
+    li.appendChild(act);
+    return li;
+  }
+
+  function fill(id, list, kind, emptyText) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    box.textContent = "";
+    if (!list.length) { box.appendChild(el("li", "ev-empty", emptyText)); return; }
+    list.forEach(function (e) { box.appendChild(card(e, kind)); });
+  }
+
+  function renderSchedule(groups) {
+    if (!document.getElementById("ev-upcoming")) return;
+    var soon = groups.upcoming.concat(groups.open);
+    fill("ev-upcoming", soon, "upcoming", "No upcoming events yet. New dates will be listed here once registration opens.");
+    fill("ev-announced", groups.announced, "announced", "");
+    var sec = document.getElementById("sec-announced");
+    if (sec) sec.hidden = !groups.announced.length;
+    fill("ev-past", groups.past, "past", "No past events yet.");
+  }
+
+  function renderNext(groups) {
+    var bar = document.getElementById("next-up");
+    if (!bar) return;
+    var ev = groups.upcoming[0];
+    bar.textContent = "";
+    bar.appendChild(el("b", "", "Next up"));
+    if (ev) {
+      bar.appendChild(el("span", "", ev.name));
+      if (ev.ages) bar.appendChild(el("span", "", ev.ages));
+      bar.appendChild(el("span", "", dateText(ev)));
+    } else {
+      bar.appendChild(el("span", "", "Dates for the next season will be announced here."));
+    }
+    var a = el("a", "", "See the schedule");
+    a.href = "schedule.html";
+    bar.appendChild(a);
+  }
+
+  function load(url) {
+    return fetch(url, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    });
+  }
+
+  if (document.getElementById("ev-upcoming") || document.getElementById("next-up")) {
+    var sheet = window.ASCEND_EVENTS_URL;
+    (sheet ? load(sheet).catch(function () { return load("data/events.csv"); }) : load("data/events.csv"))
+      .then(function (text) {
+        var groups = sortEvents(toEvents(text));
+        renderSchedule(groups);
+        renderNext(groups);
+      })
+      .catch(function () {
+        var box = document.getElementById("ev-upcoming");
+        if (box) { box.textContent = ""; box.appendChild(el("li", "ev-empty", "The schedule could not be loaded. Refresh the page, or contact us at (403) 307-7573.")); }
+      });
+  }
+})();

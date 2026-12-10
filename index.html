@@ -14,15 +14,15 @@
 </head>
 <body>
 <div class="site ta td">
-    <div class="nav pad"><span class="logo"></span><b>Ascend World Academy</b><div class="links"><a href="#">Programs</a><a href="#">Schedule</a><a href="#">About</a><a href="#">Shop</a><a href="#">Support</a></div><a class="btn" href="#"><span>Register</span></a></div>
+    <header class="nav pad"><a class="home" href="./"><span class="logo"></span><b>Ascend World Academy</b></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button><nav class="links" id="menu" aria-label="Main"><a href="./#programs">Programs</a><a href="schedule.html">Schedule</a><a href="./#founder">About</a><a href="./#scholarship">Support</a><a class="btn" href="schedule.html"><span>Register</span></a></nav></header>
     <div class="hero"><div class="in pad">
       <h1 class="disp">Trust<br>The <em>Ascent.</em></h1>
       <p>Ascend World Academy uplifts young athletes in Lacombe, Alberta. We train the body, strengthen the mind, and build character.</p>
-      <div class="row"><a class="btn" href="#"><span>Find a program</span></a><a class="btn ghost" href="#"><span>See a sample report card</span></a></div>
+      <div class="row"><a class="btn" href="#programs"><span>Find a program</span></a><a class="btn ghost" href="#report-card"><span>See a sample report card</span></a></div>
     </div></div>
-    <div class="next pad"><b>Next up</b><span>Club Team tryouts</span><span>U13 to U18, girls and boys</span><span><em class="ph-note">2027 date to be confirmed</em></span><a href="#">Register for tryouts</a></div>
+    <div class="next pad" id="next-up"><b>Next up</b><span>Dates for the next season will be announced here.</span><a href="schedule.html">See the schedule</a></div>
 
-    <section class="pad">
+    <section class="pad" id="programs">
       <h2 class="disp">A program for each age and ambition.</h2>
       <p class="lead-in">Select a program to see the dates, the cost, and the location.</p>
       <ul class="progs">
@@ -34,7 +34,7 @@
       </ul>
     </section>
 
-    <section class="pad" style="padding-top:0"><div class="rc-wrap">
+    <section class="pad" id="report-card" style="padding-top:0"><div class="rc-wrap">
       <div><h2 class="disp">Every athlete leaves with a report card.</h2>
         <p class="lead-in">We test each athlete at the start of the 5-Week Development Program and again at the end. Families see what improved and what to work on next.</p>
         <ol class="how" style="list-style:none;margin:0;padding:0">
@@ -54,7 +54,7 @@
       </div>
     </div></section>
 
-    <section class="pad" style="padding-top:0"><div class="founder">
+    <section class="pad" id="founder" style="padding-top:0"><div class="founder">
       <div class="ph" role="img" aria-label="Nathaniel McIntosh in an Ascend shirt"></div>
       <div><h2 class="disp" style="margin-bottom:18px;font-size:clamp(30px,4.2cqw,50px);line-height:.95">Nathaniel McIntosh knows the game as a player, a coach, and a referee.</h2>
         <p>Nathaniel McIntosh founded Ascend for young people with a true passion for the game. He played at the university level and has coached junior high, high school, and university programs. He also referees in Central Alberta.</p>
@@ -62,13 +62,15 @@
         <a class="btn ghost" href="#"><span>Read our story</span></a></div>
     </div></section>
 
-    <section class="pad" style="padding-top:0"><div class="aid">
+    <section class="pad" id="scholarship" style="padding-top:0"><div class="aid">
       <h2 class="disp">Every passionate athlete should have the opportunity to play.</h2>
       <p style="max-width:60ch;color:#EDEAE0">The Club Team Scholarship helps make the game accessible to dedicated players. We encourage players who are committed to improving, being great teammates, and representing strong values in their community to apply. <em class="ph-note">Applications open on a date to be confirmed.</em></p>
       <div><a class="btn" href="#"><span>Read about financial assistance</span></a></div>
     </div></section>
 
-    <div class="foot pad"><span>5102 College Ave, Lacombe, AB T4L 1Z2</span><span>(403) 307-7573</span><span>officialascendbasketball@gmail.com</span><span>Instagram</span><span>TikTok</span><span style="margin-left:auto">Safeguarding</span><span>Privacy</span></div>
+    <footer class="foot pad"><span>5102 College Ave, Lacombe, AB T4L 1Z2</span><a href="tel:+14033077573">(403) 307-7573</a><a href="mailto:officialascendbasketball@gmail.com">officialascendbasketball@gmail.com</a><a href="https://www.instagram.com/ascendworld__" rel="noopener">Instagram</a></footer>
 </div>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>
