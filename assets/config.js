@@ -1,3 +1,3 @@
 // Address of the published Google Sheet (File > Share > Publish to web > CSV).
-// While this is empty, the site reads data/events.csv from this repository.
-window.ASCEND_EVENTS_URL = "";
+// If this is empty or the sheet cannot be reached, the site reads data/events.csv instead.
+window.ASCEND_EVENTS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1269180733&single=true&output=csv";

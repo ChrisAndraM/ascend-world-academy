@@ -15,7 +15,7 @@ Text highlighted in yellow on the page still needs confirmation from the academy
 
 ## Events
 - `schedule.html` and the "Next up" bar on the home page read the events list.
-- The list is `data/events.csv` until a published Google Sheet address is entered in `assets/config.js`.
+- The list is the published Google Sheet "Ascend Website Events" (Events tab), set in `assets/config.js`. `data/events.csv` is the backup if the sheet cannot be reached.
 - Columns: Program, Event, Start date, End date, Time, Ages, Location, Cost, Status, Register link, Notes.
 - Status is Open, Closed, or Coming soon. An event moves to Past events once its last day has passed (Alberta time).
 - An event without a start date is listed under "Dates to be announced".
