@@ -122,3 +122,12 @@ ul,ol{list-style:none;margin:0;padding:0}
 .ta .team li{background:var(--bk2);border-top:6px solid var(--gd);padding:18px;display:grid;gap:4px}
 .ta .team b{font:900 26px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase}
 .ta .team span{color:var(--mut)}
+.ta .team.staff{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ta .team.staff li{padding:0;gap:0}
+.ta .team.staff .who{padding:16px 18px;display:grid;gap:4px}
+.ta .team.staff .av{aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;
+  font:900 clamp(72px,11cqw,104px)/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em;color:transparent;-webkit-text-stroke:2px var(--gd);
+  background:
+    linear-gradient(115deg,transparent 0 62%,rgba(242,194,48,.14) 62% 70%,transparent 70%),
+    repeating-radial-gradient(circle at 50% 135%,transparent 0 44px,rgba(242,194,48,.22) 44px 46px),
+    #0A0A0A}
