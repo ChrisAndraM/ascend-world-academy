@@ -55,7 +55,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .ta .foot{border-top:1px solid #33312B;padding-top:28px;padding-bottom:28px;display:flex;gap:16px 40px;flex-wrap:wrap;color:var(--mut);font-size:15px}
 
 /* ============ SELECTED: A look + B report card and program cards ============ */
-.td .progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.td .progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .td .p{background:var(--bk2);border-top:6px solid var(--gd);padding:22px;display:grid;gap:10px;align-content:start}
 .td .p .age{color:var(--gd);font-weight:700;font-size:15px}
 .td .p b{font-family:"Big Shoulders Display";font-size:30px;text-transform:uppercase;line-height:1}
