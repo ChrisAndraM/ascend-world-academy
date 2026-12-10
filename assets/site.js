@@ -248,4 +248,22 @@
       .then(function (text) { renderShop(toProducts(text)); })
       .catch(function () { /* the page keeps the built-in list */ });
   }
+  // ----- Contact details and social links -----
+  function applySettings(text) {
+    var rows = parseCsv(text), map = {};
+    rows.slice(1).forEach(function (r) { if (r[0]) map[r[0].trim().toLowerCase()] = (r[1] || "").trim(); });
+    function each(key, fn) { Array.prototype.forEach.call(document.querySelectorAll('[data-set="' + key + '"]'), fn); }
+    if (map.address) each("address", function (n) { n.textContent = map.address; });
+    if (map.phone) each("phone", function (n) { n.textContent = map.phone; n.href = "tel:+1" + map.phone.replace(/\D/g, "").slice(-10); });
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(map.email || "")) each("email", function (n) { n.textContent = map.email; n.href = "mailto:" + map.email; });
+    ["instagram", "tiktok"].forEach(function (key) {
+      var ok = /^https:\/\//.test(map[key] || "");
+      each(key, function (n) { if (ok) { n.href = map[key]; n.hidden = false; } else if (key in map) { n.hidden = true; } });
+    });
+  }
+  (function () {
+    var src = window.ASCEND_SETTINGS_URL;
+    (src ? load(src).catch(function () { return load("data/settings.csv"); }) : load("data/settings.csv"))
+      .then(applySettings).catch(function () {});
+  })();
 })();
