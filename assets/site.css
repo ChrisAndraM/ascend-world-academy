@@ -199,3 +199,8 @@ ul,ol{list-style:none;margin:0;padding:0}
 .ta .vid .play span{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--gd)}
 .ta .vid .play span::after{content:"";position:absolute;left:25px;top:19px;border-left:20px solid #0A0A0A;border-top:13px solid transparent;border-bottom:13px solid transparent}
 .ta .vid .play:focus-visible{outline:3px solid var(--gd);outline-offset:-3px}
+
+/* page subtitles */
+.ta .page-head .lead-in{font-size:21px;line-height:1.45;max-width:58ch;color:#fff;border-left:5px solid var(--gd);padding:4px 0 4px 18px;margin:0}
+.ta .page-head .lead-in b{display:block;font:900 30px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:var(--gd);margin-bottom:8px}
+.ta .page-head .lead-in strong{font-weight:700}
