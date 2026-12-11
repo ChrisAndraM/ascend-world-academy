@@ -283,4 +283,30 @@
       btn.parentNode.replaceChild(frame, btn);
     });
   });
+  // ----- Home slideshow -----
+  (function () {
+    var strip = document.querySelector(".slides");
+    if (!strip) return;
+    function step() { var li = strip.querySelector("li"); return li ? li.getBoundingClientRect().width + 10 : 300; }
+    function go(dir) {
+      var max = strip.scrollWidth - strip.clientWidth;
+      if (dir > 0 && strip.scrollLeft >= max - 4) strip.scrollTo({ left: 0, behavior: "smooth" });
+      else if (dir < 0 && strip.scrollLeft <= 4) strip.scrollTo({ left: max, behavior: "smooth" });
+      else strip.scrollBy({ left: dir * step(), behavior: "smooth" });
+    }
+    var paused = false, stopped = false;
+    function stop() { stopped = true; }
+    var prev = document.querySelector(".s-prev"), next = document.querySelector(".s-next");
+    if (prev) prev.addEventListener("click", function () { stop(); go(-1); });
+    if (next) next.addEventListener("click", function () { stop(); go(1); });
+    strip.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { stop(); go(1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { stop(); go(-1); e.preventDefault(); }
+    });
+    ["pointerdown", "touchstart", "wheel"].forEach(function (ev) { strip.addEventListener(ev, stop, { passive: true }); });
+    strip.addEventListener("mouseenter", function () { paused = true; });
+    strip.addEventListener("mouseleave", function () { paused = false; });
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) setInterval(function () { if (!paused && !stopped && !document.hidden) go(1); }, 3500);
+  })();
 })();

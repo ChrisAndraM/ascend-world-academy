@@ -202,5 +202,16 @@ ul,ol{list-style:none;margin:0;padding:0}
 
 /* page subtitles */
 .ta .page-head .lead-in{font-size:21px;line-height:1.45;max-width:58ch;color:#fff;border-left:5px solid var(--gd);padding:4px 0 4px 18px;margin:0}
-.ta .page-head .lead-in b{display:block;font:900 30px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:var(--gd);margin-bottom:8px}
+.ta .page-head .lead-in b{display:block;font:900 clamp(38px,5.4cqw,56px)/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:var(--gd);margin-bottom:12px}
 .ta .page-head .lead-in strong{font-weight:700}
+
+/* ----- Home slideshow ----- */
+.ta .slide-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ta .slide-head h2.disp{margin-bottom:0}
+.ta .slide-nav{display:flex;gap:10px}
+.ta .slide-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--gd);background:none;color:var(--gd);font-size:30px;line-height:1;cursor:pointer;padding:0 0 4px}
+.ta .slide-nav button:hover{background:var(--gd);color:#0A0A0A}
+.ta .slides{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ta .slides::-webkit-scrollbar{display:none}
+.ta .slides li{flex:0 0 auto;width:min(70cqw,290px);min-width:0;scroll-snap-align:start}
+.ta .slides img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#161512}
