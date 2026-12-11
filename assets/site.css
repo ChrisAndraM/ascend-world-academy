@@ -312,3 +312,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .site.td>#purpose{padding-top:clamp(64px,8cqw,112px)}
 .site.td>#home-sponsors{padding-bottom:clamp(48px,5cqw,72px)}
 .site.td>section>h2.disp{margin-bottom:clamp(24px,3cqw,40px)}
+
+/* inner page headers: smaller title, much smaller gold tagline */
+.ta .page-head h1{font-size:clamp(46px,7.6cqw,92px);margin-bottom:20px}
+.ta .page-head .lead-in b{font-size:clamp(26px,3.1cqw,36px);margin-bottom:10px}
