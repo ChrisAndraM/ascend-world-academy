@@ -299,6 +299,16 @@ ul,ol{list-style:none;margin:0;padding:0}
 .td .chain li{display:flex;align-items:center;gap:12px;background:var(--bk2);padding:12px 14px;font-weight:700}
 .td .chain i{font:900 34px/1 "Big Shoulders Display",sans-serif;color:var(--gd);font-style:normal}
 .ta .spon-strip{display:flex;align-items:center;gap:16px 26px;flex-wrap:wrap;border-top:1px solid #33312B;padding-top:28px}
-.ta .spon-strip b{font:900 24px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin-right:auto}
+.ta .spon-strip b{font:900 24px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin-right:10px}
 .ta .spon-strip img{height:72px;width:auto;display:block}
-.ta .spon-strip a{color:var(--gd);font-weight:700;text-decoration:underline}
+.ta .spon-strip a{color:var(--gd);font-weight:700;text-decoration:underline;margin-left:auto}
+
+.ta .aid2{grid-template-columns:1fr;gap:26px 48px;align-items:center}
+.ta .aid2 .aid-side{display:grid;gap:14px;align-content:start}
+@container (min-width:900px){.ta .aid2{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.ta .aid2 .aid-side{border-left:1px solid #33312B;padding-left:44px}}
+
+/* breathing room between ideas on the home page */
+.site.td>section{padding-bottom:clamp(72px,9cqw,128px)}
+.site.td>#purpose{padding-top:clamp(64px,8cqw,112px)}
+.site.td>#home-sponsors{padding-bottom:clamp(48px,5cqw,72px)}
+.site.td>section>h2.disp{margin-bottom:clamp(24px,3cqw,40px)}
