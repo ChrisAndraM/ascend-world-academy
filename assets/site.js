@@ -273,4 +273,14 @@
     (src ? load(src).catch(function () { return load("data/settings.csv"); }) : load("data/settings.csv"))
       .then(applySettings).catch(function () {});
   })();
+  // ----- Gallery videos -----
+  Array.prototype.forEach.call(document.querySelectorAll(".play[data-video]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var frame = document.createElement("iframe");
+      frame.src = "https://drive.google.com/file/d/" + btn.getAttribute("data-video") + "/preview";
+      frame.title = btn.getAttribute("aria-label").replace("Play video: ", "") + " video";
+      frame.allow = "autoplay; fullscreen";
+      btn.parentNode.replaceChild(frame, btn);
+    });
+  });
 })();
