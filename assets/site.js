@@ -264,7 +264,7 @@
     if (map.phone) each("phone", function (n) { n.textContent = map.phone; n.href = "tel:+1" + map.phone.replace(/\D/g, "").slice(-10); });
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(map.email || "")) each("email", function (n) { n.textContent = map.email; n.href = "mailto:" + map.email; });
     if (map["scholarship status"]) each("scholarship status", function (n) { n.textContent = map["scholarship status"]; });
-    ["instagram", "tiktok", "scholarship link"].forEach(function (key) {
+    ["instagram", "tiktok", "youtube", "scholarship link"].forEach(function (key) {
       var ok = /^https:\/\//.test(map[key] || "");
       each(key, function (n) { if (ok) { n.href = map[key]; n.hidden = false; } else if (key in map) { n.hidden = true; } });
     });
