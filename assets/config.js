@@ -1,27 +1,11 @@
-// Address of the published Google Sheet (File > Share > Publish to web > CSV).
-// If this is empty or the sheet cannot be reached, the site reads data/events.csv instead.
-window.ASCEND_EVENTS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1269180733&single=true&output=csv";
-
-// Address of the published Shop tab (CSV). If empty or unreachable, the site reads data/shop.csv.
-window.ASCEND_SHOP_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1273738946&single=true&output=csv";
-
-// Address of the published Settings tab (CSV). If empty or unreachable, the site reads data/settings.csv.
-window.ASCEND_SETTINGS_URL = "";
-
-// Address of the published Gallery tab (CSV). If empty or unreachable, the site reads data/gallery.csv.
-window.ASCEND_GALLERY_URL = "";
-
-// Address of the published Programs tab (CSV). If empty or unreachable, the site reads data/programs.csv.
-window.ASCEND_PROGRAMS_URL = "";
-
-// Address of the published Team tab (CSV). If empty or unreachable, the site reads data/team.csv.
-window.ASCEND_TEAM_URL = "";
-
-// Address of the published Sponsors tab (CSV). If empty or unreachable, the site reads data/sponsors.csv.
-window.ASCEND_SPONSORS_URL = "";
-
-// Address of the published Videos tab (CSV). If empty or unreachable, the site reads data/videos.csv.
-window.ASCEND_VIDEOS_URL = "";
-
-// Address of the published Page text tab (CSV). If empty or unreachable, the site reads data/text.csv.
-window.ASCEND_TEXT_URL = "";
+// Published tabs of the Google Sheet "Ascend Website Events" (File > Share > Publish to web).
+// If a tab cannot be reached, the site reads the stored copy in data/ instead.
+window.ASCEND_EVENTS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1585426975&single=true&output=csv";  // Events
+window.ASCEND_SHOP_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1196157944&single=true&output=csv";  // Shop
+window.ASCEND_SETTINGS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=12680221&single=true&output=csv";  // Settings
+window.ASCEND_GALLERY_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=990419666&single=true&output=csv";  // Gallery
+window.ASCEND_PROGRAMS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1389234617&single=true&output=csv";  // Programs
+window.ASCEND_TEAM_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1237000030&single=true&output=csv";  // Team
+window.ASCEND_SPONSORS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1153424&single=true&output=csv";  // Sponsors
+window.ASCEND_VIDEOS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=2038138534&single=true&output=csv";  // Videos
+window.ASCEND_TEXT_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_f-t-vkD-vn1-n2OEKw5LIfKiBiFI9-m9Gh97s3SKCAvZtNhAPpSMoev9vWsi3JYuBDnL21Irc/pub?gid=1482237579&single=true&output=csv";  // Page text

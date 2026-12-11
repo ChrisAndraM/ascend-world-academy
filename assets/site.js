@@ -408,13 +408,19 @@
   function pageLink(v) { return /^https:\/\//.test(v) || /^[\w-]+\.html(#[\w-]+)?$/.test(v) ? v : ""; }
 
   // ----- Page text -----
-  if (document.querySelector("[data-text]")) {
+  if (document.querySelector("[data-text], [data-fill]")) {
     source("text").then(function (text) {
       var map = {};
       records(text).forEach(function (r) { if (r.page && r.item) map[(r.page + "|" + r.item).toLowerCase()] = r.text; });
       all("[data-text]").forEach(function (n) {
         var v = map[n.getAttribute("data-text").toLowerCase()];
         if (v && v !== n.textContent) n.textContent = v;
+      });
+      all("[data-fill]").forEach(function (n) {
+        var v = map[n.getAttribute("data-fill").toLowerCase()];
+        if (!v) return;
+        if (/^hide$/i.test(v)) { n.parentNode.removeChild(n); return; }
+        n.className = "filled"; n.textContent = v;
       });
     }).catch(function () {});
   }
