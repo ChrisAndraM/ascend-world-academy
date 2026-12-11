@@ -274,15 +274,35 @@
       .then(applySettings).catch(function () {});
   })();
   // ----- Gallery videos -----
-  Array.prototype.forEach.call(document.querySelectorAll(".play[data-video]"), function (btn) {
-    btn.addEventListener("click", function () {
-      var frame = document.createElement("iframe");
-      frame.src = "https://drive.google.com/file/d/" + btn.getAttribute("data-video") + "/preview";
-      frame.title = btn.getAttribute("aria-label").replace("Play video: ", "") + " video";
-      frame.allow = "autoplay; fullscreen";
-      btn.parentNode.replaceChild(frame, btn);
+  (function () {
+    var buttons = document.querySelectorAll(".play[data-video]");
+    if (!buttons.length) return;
+    var dlg = document.createElement("dialog");
+    dlg.className = "vmodal";
+    var bar = el("div", "vbar"), title = el("b", "", ""), close = el("button", "", "Close");
+    close.type = "button";
+    bar.appendChild(title); bar.appendChild(close);
+    var frame = document.createElement("iframe");
+    frame.allow = "autoplay; fullscreen";
+    var link = el("a", "", "Open the video in Google Drive");
+    link.target = "_blank"; link.rel = "noopener";
+    dlg.appendChild(bar); dlg.appendChild(frame); dlg.appendChild(link);
+    document.body.appendChild(dlg);
+    function shut() { frame.src = "about:blank"; if (dlg.open) dlg.close(); }
+    close.addEventListener("click", shut);
+    dlg.addEventListener("close", function () { frame.src = "about:blank"; });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) shut(); });
+    Array.prototype.forEach.call(buttons, function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-video"), name = btn.getAttribute("aria-label").replace("Play video: ", "");
+        title.textContent = name; frame.title = name + " video";
+        frame.src = "https://drive.google.com/file/d/" + id + "/preview";
+        link.href = "https://drive.google.com/file/d/" + id + "/view";
+        if (dlg.showModal) dlg.showModal(); else window.open(link.href, "_blank");
+      });
     });
-  });
+  })();
+
   // ----- Home slideshow -----
   (function () {
     var strip = document.querySelector(".slides");
