@@ -272,3 +272,8 @@ ul,ol{list-style:none;margin:0;padding:0}
 .ta .founder.panel h2.disp.sm{color:#fff;font-size:clamp(32px,4.4cqw,48px);margin-bottom:6px}
 .ta .founder.panel h2.disp.sm+p::before{content:"";display:block;width:72px;height:5px;background:var(--gd);margin:0 0 18px}
 .ta .founder.panel p{max-width:72ch}
+
+.ta .split{display:grid;gap:28px;align-items:center}
+.ta .split img{display:block;width:100%;height:auto}
+.ta .split h2.disp.sm{color:#fff;margin-bottom:0}
+@container (min-width:820px){.ta .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}}
