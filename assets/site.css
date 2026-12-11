@@ -277,3 +277,28 @@ ul,ol{list-style:none;margin:0;padding:0}
 .ta .split img{display:block;width:100%;height:auto}
 .ta .split h2.disp.sm{color:#fff;margin-bottom:0}
 @container (min-width:820px){.ta .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}}
+
+/* ----- Home page: purpose, compact cards, sponsor strip ----- */
+.ta #purpose{padding-top:56px;padding-bottom:56px}
+.ta .purpose{display:grid;gap:28px 56px;align-items:start}
+.ta .purpose h2.disp{margin-bottom:14px}
+.ta .purpose p{max-width:46ch;color:#EDEAE0;font-size:19px}
+.ta .purpose ul{display:grid;gap:0;border-top:2px solid var(--gd)}
+.ta .purpose li{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:6px 20px;padding:16px 0;border-bottom:1px solid #33312B;align-items:baseline}
+.ta .purpose li b{font:900 26px/1.05 "Big Shoulders Display",sans-serif;text-transform:uppercase;color:var(--gd)}
+.ta .purpose li span{color:#EDEAE0}
+@container (min-width:900px){.ta .purpose{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@container (max-width:520px){.ta .purpose li{grid-template-columns:1fr}}
+.td .progs.compact{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.td .progs.compact .p{padding:18px 20px;gap:6px}
+.td .progs.compact .p b{font-size:26px}
+.td .progs.compact .p a{margin-top:4px}
+.td #report-card>h2.disp{max-width:none;font-size:clamp(34px,4.6cqw,58px)}
+.td #report-card .lead-in{margin:0 0 22px}
+.td .chain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.td .chain li{display:flex;align-items:center;gap:12px;background:var(--bk2);padding:12px 14px;font-weight:700}
+.td .chain i{font:900 34px/1 "Big Shoulders Display",sans-serif;color:var(--gd);font-style:normal}
+.ta .spon-strip{display:flex;align-items:center;gap:16px 26px;flex-wrap:wrap;border-top:1px solid #33312B;padding-top:28px}
+.ta .spon-strip b{font:900 24px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin-right:auto}
+.ta .spon-strip img{height:72px;width:auto;display:block}
+.ta .spon-strip a{color:var(--gd);font-weight:700;text-decoration:underline}
