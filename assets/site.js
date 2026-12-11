@@ -284,9 +284,7 @@
     bar.appendChild(title); bar.appendChild(close);
     var frame = document.createElement("iframe");
     frame.allow = "autoplay; fullscreen";
-    var link = el("a", "", "Open the video in Google Drive");
-    link.target = "_blank"; link.rel = "noopener";
-    dlg.appendChild(bar); dlg.appendChild(frame); dlg.appendChild(link);
+    dlg.appendChild(bar); dlg.appendChild(frame);
     document.body.appendChild(dlg);
     function shut() { frame.src = "about:blank"; if (dlg.open) dlg.close(); }
     close.addEventListener("click", shut);
@@ -297,8 +295,7 @@
         var id = btn.getAttribute("data-video"), name = btn.getAttribute("aria-label").replace("Play video: ", "");
         title.textContent = name; frame.title = name + " video";
         frame.src = "https://drive.google.com/file/d/" + id + "/preview";
-        link.href = "https://drive.google.com/file/d/" + id + "/view";
-        if (dlg.showModal) dlg.showModal(); else window.open(link.href, "_blank");
+        if (dlg.showModal) dlg.showModal(); else window.open("https://drive.google.com/file/d/" + id + "/view", "_blank");
       });
     });
   })();
@@ -329,4 +326,46 @@
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!still) setInterval(function () { if (!paused && !stopped && !document.hidden) go(1); }, 3500);
   })();
+  // ----- Gallery photos -----
+  function photoUrl(value, folder) {
+    var v = (value || "").trim();
+    var drive = v.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/);
+    if (drive) return "https://drive.google.com/thumbnail?id=" + drive[1] + "&sz=w1200";
+    if (/^https:\/\//.test(v)) return v;
+    return /^[\w.-]+\.(jpg|jpeg|png|webp)$/i.test(v) ? folder + v : "";
+  }
+  function renderGallery(text) {
+    var box = document.getElementById("gallery-photos");
+    var rows = parseCsv(text).filter(function (r) { return r.join("").trim() !== ""; });
+    if (!box || rows.length < 2) return;
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    function col(r, name) { var i = head.indexOf(name); return i < 0 ? "" : (r[i] || "").trim(); }
+    var order = [], groups = {};
+    rows.slice(1).forEach(function (r) {
+      var src = photoUrl(col(r, "photo"), "assets/gallery/"); if (!src) return;
+      var sec = col(r, "section") || "Photos";
+      if (!groups[sec]) { groups[sec] = []; order.push(sec); }
+      groups[sec].push({ src: src, caption: col(r, "caption") });
+    });
+    if (!order.length) return;
+    box.textContent = "";
+    order.forEach(function (sec) {
+      var section = el("section", "pad"); section.style.paddingTop = "0";
+      section.appendChild(el("h2", "disp sm", sec));
+      var ul = el("ul", "photos");
+      groups[sec].forEach(function (p) {
+        var li = document.createElement("li"), fig = document.createElement("figure"), img = document.createElement("img");
+        img.src = p.src; img.alt = p.caption || sec; img.loading = "lazy";
+        fig.appendChild(img);
+        if (p.caption) fig.appendChild(el("figcaption", "", p.caption));
+        li.appendChild(fig); ul.appendChild(li);
+      });
+      section.appendChild(ul); box.appendChild(section);
+    });
+  }
+  if (document.getElementById("gallery-photos")) {
+    var gal = window.ASCEND_GALLERY_URL;
+    (gal ? load(gal).catch(function () { return load("data/gallery.csv"); }) : load("data/gallery.csv"))
+      .then(renderGallery).catch(function () {});
+  }
 })();

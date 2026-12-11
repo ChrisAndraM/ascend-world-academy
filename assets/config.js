@@ -7,3 +7,6 @@ window.ASCEND_SHOP_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTQTM_
 
 // Address of the published Settings tab (CSV). If empty or unreachable, the site reads data/settings.csv.
 window.ASCEND_SETTINGS_URL = "";
+
+// Address of the published Gallery tab (CSV). If empty or unreachable, the site reads data/gallery.csv.
+window.ASCEND_GALLERY_URL = "";
