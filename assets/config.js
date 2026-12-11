@@ -10,3 +10,18 @@ window.ASCEND_SETTINGS_URL = "";
 
 // Address of the published Gallery tab (CSV). If empty or unreachable, the site reads data/gallery.csv.
 window.ASCEND_GALLERY_URL = "";
+
+// Address of the published Programs tab (CSV). If empty or unreachable, the site reads data/programs.csv.
+window.ASCEND_PROGRAMS_URL = "";
+
+// Address of the published Team tab (CSV). If empty or unreachable, the site reads data/team.csv.
+window.ASCEND_TEAM_URL = "";
+
+// Address of the published Sponsors tab (CSV). If empty or unreachable, the site reads data/sponsors.csv.
+window.ASCEND_SPONSORS_URL = "";
+
+// Address of the published Videos tab (CSV). If empty or unreachable, the site reads data/videos.csv.
+window.ASCEND_VIDEOS_URL = "";
+
+// Address of the published Page text tab (CSV). If empty or unreachable, the site reads data/text.csv.
+window.ASCEND_TEXT_URL = "";

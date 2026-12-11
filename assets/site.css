@@ -316,3 +316,9 @@ ul,ol{list-style:none;margin:0;padding:0}
 /* inner page headers: smaller title, much smaller gold tagline */
 .ta .page-head h1{font-size:clamp(46px,7.6cqw,92px);margin-bottom:20px}
 .ta .page-head .lead-in b{font-size:clamp(26px,3.1cqw,36px);margin-bottom:10px}
+
+/* sheet-driven team photos and sponsor links */
+.ta .team.staff .av.photo{background:#000}
+.ta .team.staff .av.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ta .sponsors b a{text-decoration:underline}
+.ta .spon-strip .s-link{margin-left:0;display:block}

@@ -232,7 +232,8 @@
       var li = el("li", "prod");
       if (p.photo) {
         var img = document.createElement("img");
-        img.src = p.photo; img.alt = p.name; img.width = 640; img.height = 640; img.loading = "lazy";
+        img.alt = p.name; img.width = 640; img.height = 640; img.loading = "lazy";
+        img.onerror = function () { img.style.display = "none"; }; img.src = p.photo;
         li.appendChild(img);
       }
       var info = el("div", "info");
@@ -275,29 +276,49 @@
   })();
   // ----- Gallery videos -----
   (function () {
-    var buttons = document.querySelectorAll(".play[data-video]");
-    if (!buttons.length) return;
+    var box = document.getElementById("video-list");
+    if (!box) return;
+    function parse(link) {
+      var v = (link || "").trim(), m;
+      if ((m = v.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/)))
+        return { thumb: "https://i.ytimg.com/vi/" + m[1] + "/hqdefault.jpg", embed: "https://www.youtube-nocookie.com/embed/" + m[1] + "?autoplay=1&rel=0", open: "https://www.youtube.com/watch?v=" + m[1] };
+      if ((m = v.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{20,})/)))
+        return { thumb: "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w600", embed: "https://drive.google.com/file/d/" + m[1] + "/preview", open: "https://drive.google.com/file/d/" + m[1] + "/view" };
+      return null;
+    }
     var dlg = document.createElement("dialog");
     dlg.className = "vmodal";
     var bar = el("div", "vbar"), title = el("b", "", ""), close = el("button", "", "Close");
     close.type = "button";
     bar.appendChild(title); bar.appendChild(close);
     var frame = document.createElement("iframe");
-    frame.allow = "autoplay; fullscreen";
+    frame.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+    frame.setAttribute("allowfullscreen", "");
     dlg.appendChild(bar); dlg.appendChild(frame);
     document.body.appendChild(dlg);
     function shut() { frame.src = "about:blank"; if (dlg.open) dlg.close(); }
     close.addEventListener("click", shut);
     dlg.addEventListener("close", function () { frame.src = "about:blank"; });
     dlg.addEventListener("click", function (e) { if (e.target === dlg) shut(); });
-    Array.prototype.forEach.call(buttons, function (btn) {
+    function tile(name, info) {
+      var fig = document.createElement("figure"), wrap = el("div", "vid"), btn = el("button", "play");
+      btn.type = "button"; btn.setAttribute("aria-label", "Play video: " + name);
+      var img = document.createElement("img"); img.src = info.thumb; img.alt = ""; img.loading = "lazy";
+      var mark = document.createElement("span"); mark.setAttribute("aria-hidden", "true");
+      btn.appendChild(img); btn.appendChild(mark);
       btn.addEventListener("click", function () {
-        var id = btn.getAttribute("data-video"), name = btn.getAttribute("aria-label").replace("Play video: ", "");
-        title.textContent = name; frame.title = name + " video";
-        frame.src = "https://drive.google.com/file/d/" + id + "/preview";
-        if (dlg.showModal) dlg.showModal(); else window.open("https://drive.google.com/file/d/" + id + "/view", "_blank");
+        title.textContent = name; frame.title = name + " video"; frame.src = info.embed;
+        if (dlg.showModal) dlg.showModal(); else window.open(info.open, "_blank");
       });
-    });
+      wrap.appendChild(btn); fig.appendChild(wrap); fig.appendChild(el("figcaption", "", name));
+      return fig;
+    }
+    source("videos").then(function (text) {
+      var list = records(text).map(function (r) { return { name: r.title || "Video", info: parse(r.link) }; }).filter(function (v) { return v.info; });
+      if (!list.length) return;
+      box.textContent = "";
+      list.forEach(function (v) { box.appendChild(tile(v.name, v.info)); });
+    }).catch(function () {});
   })();
 
   // ----- Home slideshow -----
@@ -355,7 +376,8 @@
       var ul = el("ul", "photos");
       groups[sec].forEach(function (p) {
         var li = document.createElement("li"), fig = document.createElement("figure"), img = document.createElement("img");
-        img.src = p.src; img.alt = p.caption || sec; img.loading = "lazy";
+        img.alt = p.caption || sec; img.loading = "lazy";
+        img.onerror = function () { if (li.parentNode) li.parentNode.removeChild(li); }; img.src = p.src;
         fig.appendChild(img);
         if (p.caption) fig.appendChild(el("figcaption", "", p.caption));
         li.appendChild(fig); ul.appendChild(li);
@@ -367,5 +389,110 @@
     var gal = window.ASCEND_GALLERY_URL;
     (gal ? load(gal).catch(function () { return load("data/gallery.csv"); }) : load("data/gallery.csv"))
       .then(renderGallery).catch(function () {});
+  }
+  // ----- Shared helpers for sheet-driven content -----
+  function source(name) {
+    var url = window["ASCEND_" + name.toUpperCase() + "_URL"], local = "data/" + name + ".csv";
+    return url ? load(url).catch(function () { return load(local); }) : load(local);
+  }
+  function records(text) {
+    var rows = parseCsv(text).filter(function (r) { return r.join("").trim() !== ""; });
+    if (rows.length < 2) return [];
+    var head = rows[0].map(function (h) { return h.trim().toLowerCase(); });
+    return rows.slice(1).map(function (r) {
+      var o = {}; head.forEach(function (h, i) { o[h] = (r[i] || "").trim(); }); return o;
+    });
+  }
+  function all(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function isYes(v) { return !/^(no|hide|hidden)$/i.test(v || ""); }
+  function pageLink(v) { return /^https:\/\//.test(v) || /^[\w-]+\.html(#[\w-]+)?$/.test(v) ? v : ""; }
+
+  // ----- Page text -----
+  if (document.querySelector("[data-text]")) {
+    source("text").then(function (text) {
+      var map = {};
+      records(text).forEach(function (r) { if (r.page && r.item) map[(r.page + "|" + r.item).toLowerCase()] = r.text; });
+      all("[data-text]").forEach(function (n) {
+        var v = map[n.getAttribute("data-text").toLowerCase()];
+        if (v && v !== n.textContent) n.textContent = v;
+      });
+    }).catch(function () {});
+  }
+
+  // ----- Programs -----
+  if (document.querySelector("[data-programs]")) {
+    source("programs").then(function (text) {
+      var list = records(text).filter(function (r) { return r.program && isYes(r.show); });
+      if (!list.length) return;
+      all("[data-programs]").forEach(function (box) {
+        var full = box.getAttribute("data-programs") === "full";
+        box.textContent = "";
+        list.forEach(function (r) {
+          var li = el("li", "p");
+          if (r.ages) li.appendChild(el("span", "age", r.ages));
+          li.appendChild(el("b", "", r.program));
+          if (full && r.description) li.appendChild(el("span", "", r.description));
+          if (r.fee) li.appendChild(el("span", "cost", r.fee));
+          var href = pageLink(r.page);
+          if (href) { var a = el("a", "", r.button || "See program details"); a.href = href; li.appendChild(a); }
+          box.appendChild(li);
+        });
+      });
+    }).catch(function () {});
+  }
+
+  // ----- Team -----
+  var FIG_W = '<path d="M31 62C22 32 33 13 50 13s28 19 19 49"/><circle cx="50" cy="37" r="13.5"/><path d="M17 96c0-21 14-31 33-31s33 10 33 31"/>';
+  var FIG_M = '<path d="M36.5 30C39 19 61 19 63.5 30"/><circle cx="50" cy="35" r="14.5"/><path d="M15 96c0-22 15-33 35-33s35 11 35 33"/>';
+  function figure(kind) {
+    var k = (kind || "").toLowerCase(), two = /two|couple|pair/.test(k);
+    var inner = two ? '<g transform="translate(-2 0)">' + FIG_W + '</g><g transform="translate(92 0)">' + FIG_M + "</g>" : (/^man|male/.test(k) ? FIG_M : FIG_W);
+    return '<svg viewBox="0 0 ' + (two ? 190 : 100) + ' 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+  }
+  if (document.getElementById("team-list")) {
+    source("team").then(function (text) {
+      var list = records(text).filter(function (r) { return r.name; }), box = document.getElementById("team-list");
+      if (!list.length) return;
+      box.textContent = "";
+      list.forEach(function (r) {
+        var li = document.createElement("li"), av = el("div", "av"), src = photoUrl(r.photo, "assets/team/");
+        if (src) { var img = document.createElement("img"); img.alt = r.name; img.loading = "lazy"; av.className = "av photo"; av.appendChild(img);
+          img.onerror = function () { av.className = "av"; av.setAttribute("aria-hidden", "true"); av.innerHTML = figure(r.placeholder); }; img.src = src; }
+        else { av.setAttribute("aria-hidden", "true"); av.innerHTML = figure(r.placeholder); }
+        var who = el("div", "who"); who.appendChild(el("b", "", r.name)); if (r.role) who.appendChild(el("span", "", r.role));
+        li.appendChild(av); li.appendChild(who); box.appendChild(li);
+      });
+    }).catch(function () {});
+  }
+
+  // ----- Sponsors -----
+  if (document.querySelector("[data-sponsors]")) {
+    source("sponsors").then(function (text) {
+      var list = records(text).filter(function (r) { return r.name; });
+      if (!list.length) return;
+      all("[data-sponsors]").forEach(function (box) {
+        var strip = box.getAttribute("data-sponsors") === "strip";
+        if (strip) all(".spon-strip img, .spon-strip .s-link").forEach(function (n) { n.parentNode.removeChild(n); });
+        else box.textContent = "";
+        var anchor = strip ? box.querySelector("a") : null;
+        list.forEach(function (r) {
+          var src = photoUrl(r.logo, "assets/"), site = /^https:\/\//.test(r.website) ? r.website : "";
+          var img = null;
+          if (src) { img = document.createElement("img"); img.alt = r.name + " logo"; img.loading = "lazy"; img.onerror = function () { this.style.display = "none"; }; img.src = src; }
+          if (strip) {
+            if (!img) return;
+            var node = img;
+            if (site) { node = el("a", "s-link"); node.href = site; node.rel = "noopener"; node.appendChild(img); }
+            box.insertBefore(node, anchor);
+          } else {
+            var li = document.createElement("li");
+            if (img) li.appendChild(img);
+            if (site) { var a = el("a", "", r.name); a.href = site; a.rel = "noopener"; var b = document.createElement("b"); b.appendChild(a); li.appendChild(b); }
+            else li.appendChild(el("b", "", r.name));
+            box.appendChild(li);
+          }
+        });
+      });
+    }).catch(function () {});
   }
 })();
